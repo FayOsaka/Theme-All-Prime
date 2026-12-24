@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>All Prime กรุงเทพ 2099</title>
+<meta name="claude:search" content="Animated 3D landing page theme for All Prime, a hub website for many services. Scrolling rides a flying tuk-tuk down a canal in a future Bangkok at sunset, stopping at eight service shops with Thai gabled roofs and glowing signs. Wine red dusk, orange sun, mirrored water, lanterns and sky traffic. Also: three.js, WebGL, cyberpunk Bangkok website, เว็บสามมิติ ธีมกรุงเทพอนาคต.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chonburi&family=Sarabun:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#1d0710;--ink:#fff1e2;--soft:#e6c3b4;--hot:#46e0cf}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 Sarabun,'Noto Sans Thai',sans-serif;overflow-x:clip}
+h1,h2,.brand{font-family:Chonburi,Sarabun,serif;font-weight:400;margin:0;line-height:1.35}
+h1{font-size:clamp(38px,5.4vw,74px);line-height:1.28}h2{font-size:clamp(30px,3.3vw,44px)}
+p{margin:12px 0 0;max-width:27em}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid #ffd45e;outline-offset:3px}
+#gl{position:fixed;inset:0;width:100%;height:100%;display:block;background:linear-gradient(#240a1b,#7d2130 48%,#ff8b4d 62%,#3a0e18 63%,#1d0710)}
+header{position:fixed;inset:0 0 auto;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:16px max(5vw,16px) 34px;pointer-events:none;background:linear-gradient(rgba(29,7,16,.85),rgba(29,7,16,0))}header>*{pointer-events:auto}
+.brand{display:flex;align-items:center;gap:12px;font-size:24px;white-space:nowrap}
+.btn{display:inline-block;background:var(--hot);color:#0c2320;font-weight:700;border-radius:4px;padding:11px 24px;min-height:44px;transition:transform .2s}.btn:hover{transform:translateY(-2px)}
+main{position:relative;z-index:3;pointer-events:none}
+section{min-height:130vh;padding:100px max(5vw,16px) 120px;display:flex;align-items:center}
+section.r{justify-content:flex-end}
+section:first-child{min-height:120vh;align-items:flex-start;padding-top:max(120px,20vh);background:linear-gradient(90deg,rgba(29,7,16,.86),rgba(29,7,16,.62) 34%,rgba(29,7,16,0) 58%);-webkit-mask:linear-gradient(#000 70%,transparent);mask:linear-gradient(#000 70%,transparent)}
+@media(min-width:761px){section:first-child p{max-width:min(22em,30vw)}}
+.card{width:min(100%,410px);background:rgba(29,7,16,.95);border-radius:6px;padding:26px 28px 28px;pointer-events:auto;border-top:6px solid var(--c,var(--hot))}
+.txt>*{pointer-events:auto}
+ul{list-style:none;margin:16px 0 22px;padding:0}li{padding:9px 0;border-top:1px solid #5b2a35;display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+li b{display:block;font-weight:600}li small{font-size:15px;color:var(--soft);display:block}li em{font-style:normal;font-weight:600;white-space:nowrap;font-size:16px}
+.card .btn{background:var(--c,var(--hot));color:#230a10}
+#line{position:fixed;z-index:4;left:50%;bottom:18px;transform:translateX(-50%);display:flex;background:rgba(29,7,16,.95);border-radius:6px;padding:0 10px}
+#line a{position:relative;width:86px;text-align:center;padding:30px 0 9px;font-size:15px;font-weight:500;line-height:1.2}
+#line a::before{content:"";position:absolute;left:0;right:0;top:18px;height:3px;background:#7a3a45}
+#line a::after{content:"";position:absolute;left:50%;top:12px;width:15px;height:15px;margin-left:-7.5px;border-radius:50%;background:#1d0710;border:3px solid var(--c)}
+#line a[aria-current]::after{background:var(--c);box-shadow:0 0 0 4px rgba(255,241,226,.35)}#line a[aria-current]{font-weight:700}
+footer{position:relative;z-index:6;background:var(--bg);padding:40px max(5vw,16px);display:flex;flex-wrap:wrap;gap:20px 48px;justify-content:space-between}footer a{padding:9px 14px 9px 0;display:inline-block}
+@media(max-width:760px){#line{display:none}section,section.r{align-items:flex-end;padding:0 10px 10px;min-height:120vh}section:first-child{padding:92px 16px 0;background:linear-gradient(rgba(29,7,16,.9),rgba(29,7,16,.72) 36%,rgba(29,7,16,0) 58%)}.card{width:100%;padding:18px 20px 20px}ul{margin:10px 0 16px}li{padding:7px 0}p{font-size:17px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="gl" role="img" aria-label="คลองในกรุงเทพปี 2099 ตุ๊กตุ๊กบินผ่านร้านบริการสองฝั่ง"></canvas>
+<header><a class="brand" href="#top"><svg width="38" height="34" viewBox="0 0 38 34" aria-hidden="true"><path d="M19 2L35 17h-6v13H9V17H3z" fill="#ff7b4a"/><path d="M19 2L35 17h-6v13H19z" fill="#c23c2c"/><path d="M3 17Q0 14 1 10M35 17q3-3 2-7M19 2V0" stroke="#ffd45e" stroke-width="2" fill="none"/><path d="M14 30v-9h10v9z" fill="#ffd45e"/></svg>All Prime</a><a class="btn" href="#account">เข้าสู่ระบบ</a></header>
+<main id="top"></main>
+<nav id="line" aria-label="ป้ายบริการ"></nav>
+<footer><div class="brand">All Prime</div><div><a href="#s-home">ร้านบริการ</a><a href="#account">บัญชีของฉัน</a><a href="#partner">เปิดร้านใหม่</a><a href="#top">กลับต้นคลอง</a></div></footer>
+<script>
+{
+window.S=[
+['home','Prime Home','Home','#ff9a6b','ช่างและแม่บ้านถึงหน้าบ้าน ทุกซอย ทุกคลอง',['ล้างแอร์','ทำความสะอาดบ้าน','ซ่อมไฟฟ้าและประปา']],
+['move','Prime Move','Move','#8fb0ff','ส่งของและย้ายบ้าน ไม่ต้องลุ้นรถติด',['ส่งพัสดุ','ย้ายบ้าน ย้ายห้อง','เช่ารถพร้อมคนขับ']],
+['food','Prime Food','Food','#ffd45e','อาหารริมคลอง ส่งร้อนถึงโต๊ะ',['สั่งอาหาร','จัดเลี้ยงประชุม','ปิ่นโตรายสัปดาห์']],
+['care','Prime Care','Care','#ff9fb4','สุขภาพและผู้ดูแล ใกล้บ้านเหมือนร้านยาปากซอย',['นัดตรวจสุขภาพ','ผู้ดูแลผู้สูงอายุ','ปรึกษาพยาบาลออนไลน์']],
+['print','Prime Print','Print','#46e0cf','งานพิมพ์และเสื้อทีม สั่งตัวเดียวก็รับ',['เสื้อทีมและยูนิฟอร์ม','สติกเกอร์และป้าย','นามบัตร']],
+['travel','Prime Travel','Travel','#86d3ff','ที่พักและการเดินทาง ออกจากท่านี้ได้ทุกที่',['จองที่พัก','ตั๋วเครื่องบิน','ทริปวันหยุด']],
+['learn','Prime Learn','Learn','#a8e07c','คอร์สและติวเตอร์ เรียนจบแล้วแวะกินข้าวร้านข้างๆ',['เรียนภาษา','ติวก่อนสอบ','คอร์สทักษะทำงาน']],
+['studio','Prime Studio','Studio','#ff7f6e','ถ่ายภาพและออกแบบ ไฟสวยทั้งคืน',['ถ่ายรูปสินค้า','ออกแบบโลโก้','วิดีโอสั้น']]];
+document.querySelector('main').innerHTML=`<section><div class="txt"><h1>ขึ้นตุ๊กตุ๊ก<br>ไปทุกบริการ</h1><p style="font-size:20px">All Prime คือคลองสายเดียวที่มีทุกร้านอยู่สองฝั่ง เลื่อนลงเพื่อออกรถ</p><p style="margin-top:22px"><a class="btn" href="#s-home">ออกเดินทาง</a></p></div></section>`+
+S.map(([k,n,s,c,d,l],i)=>`<section id="s-${k}" class="${i%2?'':'r'}"><div class="card" style="--c:${c}"><h2>${n}</h2><p>${d}</p><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul><a class="btn" href="#account">เข้าร้าน ${s}</a></div></section>`).join('')+
+`<section id="partner" class="r"><div class="card" style="--c:#ffd45e"><h2>ตึกนี้<br>ยังว่างอยู่</h2><p>นำบริการของคุณมาเปิดร้านริมคลอง All Prime ใช้ระบบสมาชิกและการชำระเงินร่วมกับทุกร้าน</p><p style="margin-top:20px"><a class="btn" href="#partner">ขอเปิดร้าน</a></p></div></section>
+<section id="account"><div class="card" style="width:min(100%,470px)"><h2>บัญชีเดียว<br>จ่ายได้ทั้งคลอง</h2><p>งานจากทุกร้านรวมอยู่หน้าเดียว ที่อยู่และวิธีจ่ายเงินกรอกครั้งเดียว</p><ul><li><span><b>ล้างแอร์ 2 เครื่อง</b><small>Prime Home, เสาร์ 26 ธ.ค. 10:00</small></span><em style="color:#ff9a6b">นัดแล้ว</em></li><li><span><b>เสื้อทีม 40 ตัว</b><small>Prime Print, รับจันทร์ 28 ธ.ค.</small></span><em style="color:#46e0cf">กำลังพิมพ์</em></li><li><span><b>ส่งกล่อง 3 ใบ</b><small>Prime Move, ผู้รับเซ็นรับแล้ว</small></span><em style="color:#8fb0ff">เสร็จแล้ว</em></li></ul><small style="color:var(--soft);font-size:15px">รายการตัวอย่าง</small></div></section>`;
+document.querySelector('#line').innerHTML=S.map(([k,n,s,c])=>`<a href="#s-${k}" style="--c:${c}">${s}</a>`).join('');
+}
+</script>
+<script src="three.min.js"></script>
+<script src="icons.js"></script>
+<script src="city.js"></script>
+</body>
+</html>

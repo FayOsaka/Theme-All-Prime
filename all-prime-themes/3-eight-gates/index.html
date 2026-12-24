@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>All Prime ประตูแปดโลก</title>
+<meta name="claude:search" content="Animated 3D landing page theme for All Prime, a hub website for many services. A giant ring gate opens onto live views of eight different worlds; scrolling flies through the gate into each world, one for every service, with its own sky, land and moving scenery. Also: three.js, WebGL, portal, space gate, sci-fi website, ประตูมิติ โลกอนาคต เว็บสามมิติ.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=K2D:wght@400;500;600;700;800&display=swap">
+<style>
+:root{color-scheme:dark;--a:#ffb36b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#07131c;color:#fff;font:18px/1.6 K2D,'Noto Sans Thai',sans-serif;overflow-x:clip}
+h1,h2{margin:0;font-weight:800;line-height:1.16;text-wrap:balance}
+h1{font-size:clamp(44px,min(7.2vw,14vh),116px)}h2{font-size:clamp(44px,min(7.6vw,14vh),122px)}
+p{margin:12px 0 0;max-width:27em}a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid #fff;outline-offset:4px}
+#gl{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
+header{position:fixed;inset:0 0 auto;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px max(4vw,16px);pointer-events:none}header>*{pointer-events:auto}
+.brand{display:flex;align-items:center;gap:11px;font-size:25px;font-weight:800;white-space:nowrap;text-shadow:0 1px 12px rgba(0,0,0,.5)}
+.btn{display:inline-flex;align-items:center;min-height:50px;padding:10px 28px;background:#fff;color:#0b1720;font-weight:700;border-radius:999px;transition:box-shadow .3s}.btn:hover{box-shadow:0 0 0 6px rgba(255,255,255,.35)}
+main{position:relative;z-index:3;pointer-events:none}section{min-height:100vh;padding:120px max(4vw,16px)}main a{pointer-events:auto}
+.gl section{height:200vh;padding:0}.gl section:last-child{height:100vh}
+.gl section>div{position:fixed;left:max(4vw,16px);right:max(4vw,16px);top:0;bottom:max(5vh,30px);display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start}
+.gl section>div.mid{justify-content:center;bottom:0;right:auto;width:min(40vw,540px)}
+.row{display:flex;flex-wrap:wrap;gap:10px 34px;list-style:none;margin:18px 0 24px;padding:0;font-size:20px;font-weight:600;max-width:70%}
+.row li{border-top:4px solid var(--c);padding-top:7px}
+ul.j{list-style:none;margin:20px 0 12px;padding:0;width:min(100%,460px)}.j li{padding:10px 0;border-bottom:1px solid rgba(255,255,255,.3);display:flex;justify-content:space-between;gap:14px;align-items:baseline}.j b{display:block}.j small{display:block;font-size:16px}.j em{font-style:normal;font-weight:600;font-size:16px;white-space:nowrap}
+#nav{position:fixed;z-index:4;right:max(4vw,16px);bottom:max(5vh,30px);width:176px;height:176px}
+#nav svg{position:absolute;inset:0;width:100%;height:100%}#nav a path{fill:none;stroke:var(--c);stroke-width:9;opacity:.6;transition:stroke-width .3s,opacity .3s;pointer-events:stroke}#nav a:hover path,#nav a:focus-visible path{opacity:1;stroke-width:14}#nav a[aria-current] path{opacity:1;stroke-width:18}
+#nav output{position:absolute;inset:36px;display:grid;place-items:center;text-align:center;font-weight:700;font-size:19px;line-height:1.25;background:rgba(5,14,22,.72);border-radius:50%;pointer-events:none}
+footer{position:relative;z-index:6;background:#050d14;padding:44px max(4vw,16px);display:flex;flex-wrap:wrap;gap:18px 48px;justify-content:space-between}footer a{display:inline-block;padding:9px 18px 9px 0}
+@media(max-width:760px),(max-aspect-ratio:95/100){#nav{display:none}.gl section>div,.gl section>div.mid{left:20px;right:20px;width:auto;bottom:28px;justify-content:flex-end}h1{font-size:clamp(40px,12.4vw,72px)}h2{font-size:clamp(42px,13vw,80px)}.row{max-width:none;gap:8px 20px;font-size:18px;margin:14px 0 20px}.brand{font-size:21px}.j li{padding:7px 0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="gl" role="img" aria-label="ประตูวงแหวนยักษ์ที่มองทะลุไปเห็นโลกของแต่ละบริการ"></canvas>
+<header><a class="brand" href="#top"><svg width="34" height="34" viewBox="0 0 34 34" fill="none" aria-hidden="true"><circle cx="17" cy="17" r="13.500" stroke="#fff" stroke-width="4" stroke-dasharray="7.500 3.100"/><circle cx="17" cy="17" r="6.500" fill="#ff8a4c"/></svg>All Prime</a><a class="btn" href="#account">เข้าสู่ระบบ</a></header>
+<main id="top"></main>
+<nav id="nav" aria-label="โลกบริการทั้งแปด"></nav>
+<footer><div class="brand">All Prime</div><div><a href="#s-home">บริการทั้งแปด</a><a href="#partner">สำหรับพาร์ตเนอร์</a><a href="#account">บัญชีของฉัน</a><a href="#top">กลับด้านบน</a></div></footer>
+<script>
+window.S=[['home','Prime Home','#ff9a5c','ช่างและแม่บ้าน นัดเวลาที่คุณสะดวก',['ล้างแอร์','ทำความสะอาดบ้าน','ซ่อมไฟฟ้าและประปา']],
+['move','Prime Move','#6fa4ff','ส่งของและย้ายบ้าน เห็นตลอดว่าถึงไหนแล้ว',['ส่งพัสดุ','ย้ายบ้าน ย้ายห้อง','เช่ารถพร้อมคนขับ']],
+['food','Prime Food','#ffc93c','มื้อเดียวก็ส่ง จัดเลี้ยงทั้งงานก็ได้',['สั่งอาหาร','จัดเลี้ยงประชุม','ปิ่นโตรายสัปดาห์']],
+['care','Prime Care','#ff86a8','ดูแลสุขภาพของทุกคนในบ้าน',['นัดตรวจสุขภาพ','ผู้ดูแลผู้สูงอายุ','ปรึกษาพยาบาลออนไลน์']],
+['print','Prime Print','#3fe0c5','งานพิมพ์และเสื้อทีม ดูแบบก่อนผลิต',['เสื้อทีมและยูนิฟอร์ม','สติกเกอร์และป้าย','นามบัตร']],
+['travel','Prime Travel','#62d0ff','ที่พักและการเดินทาง จองครบในที่เดียว',['จองที่พัก','ตั๋วเครื่องบิน','ทริปวันหยุด']],
+['learn','Prime Learn','#a8e063','คอร์สและติวเตอร์ เรียนตามเวลาของคุณ',['เรียนภาษา','ติวก่อนสอบ','คอร์สทักษะทำงาน']],
+['studio','Prime Studio','#ff6f5e','ถ่ายภาพและออกแบบ จบในสตูดิโอเดียว',['ถ่ายรูปสินค้า','ออกแบบโลโก้','วิดีโอสั้น']]];
+document.querySelector('main').innerHTML=`<section><div class="mid"><h1>ประตูเดียว<br>ไปได้<br>แปดโลก</h1><p style="font-size:20px">All Prime รวมแปดบริการไว้หลังประตูบานนี้ เลื่อนลงแล้วบินทะลุไปดูทีละโลก</p><p style="margin-top:26px"><a class="btn" href="#s-home">ผ่านประตู</a></p></div></section>`+
+S.map(([k,n,c,d,l])=>`<section id="s-${k}" style="--c:${c}"><div><h2>${n}</h2><p style="font-size:20px">${d}</p><ul class="row">${l.map(x=>`<li>${x}</li>`).join('')}</ul><a class="btn" href="#account">ใช้บริการ ${n.slice(6)}</a></div></section>`).join('')+
+`<section id="partner"><div><h2>โลกที่เก้า<br>รอคนสร้าง</h2><p style="margin-bottom:24px">พื้นที่นี้ว่างสำหรับบริการของคุณ ใช้ระบบสมาชิก การค้นหา และการชำระเงินร่วมกับทุกโลก</p><a class="btn" href="#partner">ขอสร้างโลกนี้</a></div></section>
+<section id="account"><div class="mid"><h2 style="font-size:clamp(38px,min(5.4vw,11vh),84px)">บัญชีเดียว<br>เปิดได้ทุกประตู</h2><p>งานจากทุกบริการกลับมารวมที่นี่ ที่อยู่และวิธีจ่ายเงินกรอกครั้งเดียว</p><ul class="j"><li><span><b>ล้างแอร์ 2 เครื่อง</b><small>Prime Home, เสาร์ 26 ธ.ค. 10:00</small></span><em>นัดแล้ว</em></li><li><span><b>เสื้อทีม 40 ตัว</b><small>Prime Print, รับจันทร์ 28 ธ.ค.</small></span><em>กำลังพิมพ์</em></li><li><span><b>ส่งกล่อง 3 ใบ</b><small>Prime Move, ผู้รับเซ็นรับแล้ว</small></span><em>เสร็จแล้ว</em></li></ul><small style="font-size:16px">รายการตัวอย่าง</small></div></section>`;
+{const P=(a,r)=>[88+Math.cos(a)*r,88+Math.sin(a)*r].map(x=>x.toFixed(1)).join(' ');document.querySelector('#nav').innerHTML=`<svg viewBox="0 0 176 176">${S.map(([k,n,c],i)=>{const a=(i/8-.25)*Math.PI*2+.07,b=a+Math.PI/4-.14;return`<a href="#s-${k}" style="--c:${c}" aria-label="${n}"><path d="M${P(a,76)}A76 76 0 0 1 ${P(b,76)}"/></a>`}).join('')}</svg><output>เลือกโลก</output>`}
+</script>
+<script src="three.min.js"></script>
+<script src="icons.js"></script><script src="fx.js"></script><script src="gate.js"></script>
+</body>
+</html>

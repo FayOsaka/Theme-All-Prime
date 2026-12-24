@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>All Prime โลกอนาคต</title>
+<meta name="claude:search" content="Animated 3D landing page theme for All Prime, a hub website for many services. A small future planet turns on screen; each service is a district with its own moving model, and scrolling flies the camera from orbit down to the ground. Visitors drag the planet, pick a district and read what it offers. Dark teal space, white ceramic buildings and coral light. Also: three.js, WebGL, sci-fi website, เว็บสามมิติ ธีมโลกอนาคต.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bai+Jamjuree:wght@400;500;600&family=Chakra+Petch:wght@600;700&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#04191c;--ink:#eef8f4;--soft:#b5d0ca;--hot:#ff7a59;--line:#2a4a4c;--c:#ff7a59}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 'Bai Jamjuree','Noto Sans Thai',sans-serif;overflow-x:clip}
+h1,h2,h3,.brand{font-family:'Chakra Petch','Bai Jamjuree',sans-serif;margin:0;font-weight:700;line-height:1.25}
+h1{font-size:clamp(36px,5.2vw,68px)}
+h2{font-size:clamp(30px,3.6vw,48px)}
+h3{font-size:30px}
+p{margin:16px 0 0;max-width:30em}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid #ffe08a;outline-offset:3px}
+#sky{position:fixed;inset:0;background:radial-gradient(circle at 72% 54%,#f3efe2 0,#1b8a8f 9%,#0b5a60 20%,#04191c 34%)}
+#gl{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab;opacity:0}
+#gl.on{opacity:1}#gl:active{cursor:grabbing}
+#pins{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:2}
+#pins button{position:absolute;left:0;top:0;border:0;background:#04191c;border-radius:4px;padding:0 12px;min-height:44px;font-weight:600;font-size:15px;white-space:nowrap;pointer-events:auto;will-change:transform}
+#pins button::after{content:"";position:absolute;left:50%;top:100%;width:2px;height:26px;background:#04191c}
+#pins i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px}
+header{position:fixed;inset:0 0 auto;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:16px max(5vw,16px);pointer-events:none}
+header>*{pointer-events:auto}
+.brand{display:flex;align-items:center;gap:12px;font-size:23px;white-space:nowrap}
+nav{display:flex;gap:28px;font-weight:500;background:#04191c;border-radius:6px;padding:0 22px}nav a{padding:10px 0}nav a:hover{color:var(--hot)}
+.btn{display:inline-block;border:0;border-radius:6px;background:var(--hot);color:#1d0b05;font-weight:600;padding:12px 24px;min-height:44px;transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+main{position:relative;z-index:3;pointer-events:none}
+section{min-height:100vh;min-height:100svh;padding:110px max(5vw,16px) 60px;display:flex;align-items:center}
+#services{min-height:170vh;align-items:flex-start}
+#services .card{position:sticky;top:96px}
+#account,#partner{min-height:135vh}
+.txt{width:min(100%,560px)}.txt>*{pointer-events:auto}
+.card{width:min(100%,430px);background:rgba(4,25,28,.97);border-radius:10px;padding:24px;pointer-events:auto}
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-bottom:22px}
+.tabs button{border:0;background:#123337;border-radius:5px;min-height:44px;padding:0 4px;font-size:15px;font-weight:500;border-bottom:3px solid transparent}
+.tabs button:hover{background:#1c464a}
+.tabs [aria-selected=true]{background:var(--c);color:#0b1a1c;font-weight:600}
+ul{list-style:none;margin:18px 0 22px;padding:0}
+li{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:11px 0;border-top:1px solid var(--line)}
+li b{font-weight:600;display:block;line-height:1.45}li small{font-size:15px;color:var(--soft);display:block;line-height:1.5}
+li em{font-style:normal;font-weight:600;font-size:15px;white-space:nowrap}
+.row{display:flex;gap:10px;align-items:center}.row .btn{flex:1;text-align:center;background:var(--c)}
+.ic{width:48px;height:48px;border:0;border-radius:6px;background:#123337;display:grid;place-items:center;flex:none}.ic:hover{background:#1c464a}
+.note{font-size:15px;color:var(--soft);margin:0}
+footer{position:relative;z-index:3;background:var(--bg);padding:44px max(5vw,16px);display:flex;flex-wrap:wrap;gap:24px 56px;justify-content:space-between}
+footer div+div{display:flex;flex-wrap:wrap;gap:4px 28px}footer a{padding:9px 0}
+@media(max-width:1000px){nav{display:none}}
+@media(max-width:760px){
+section{padding-top:92px;align-items:flex-start}
+#services{align-items:flex-end;min-height:190vh;padding:0 10px 10px}#services .card{top:auto;bottom:10px;padding:16px}
+#services .card p{margin-top:6px;font-size:16px;line-height:1.5}#services ul{margin:10px 0 14px}#services li{padding:6px 0}
+#account,#partner{align-items:flex-end;padding:0 10px 10px}#account .card,#partner .card{padding:20px}
+.tabs{margin-bottom:14px}h3{font-size:25px}#pins button{font-size:14px;padding:0 9px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="sky"><canvas id="gl" aria-label="ดาวเคราะห์ All Prime ลากเพื่อหมุน" role="img"></canvas></div>
+<div id="pins"></div>
+<header>
+<a class="brand" href="#top"><svg width="34" height="34" viewBox="0 0 34 34" fill="none" aria-hidden="true"><circle cx="17" cy="17" r="9" fill="#ff7a59"/><path d="M17 8a9 9 0 0 1 0 18 12 12 0 0 0 0-18z" fill="#b83f24"/><ellipse cx="17" cy="17" rx="16" ry="5" transform="rotate(-24 17 17)" stroke="#eef8f4" stroke-width="2.4"/><path d="M9.600 13.300a9 9 0 0 1 14-3.800L10 16z" fill="#ff7a59"/></svg>All Prime</a>
+<nav aria-label="เมนูหลัก"><a href="#services">เขตบริการ</a><a href="#account">บัญชีเดียว</a><a href="#partner">เปิดเขตใหม่</a></nav>
+<a class="btn" href="#account">เข้าสู่ระบบ</a>
+</header>
+<main id="top">
+<section data-s="hero"><div class="txt"><h1>ทุกบริการ<br>บนโลกใบเดียว</h1><p style="font-size:19px;max-width:21em">All Prime รวมทุกเขตบริการไว้บนดาวดวงเดียว หมุนดูให้รอบ แล้วลงจอดที่เขตที่ต้องการ</p><p style="margin-top:26px"><a class="btn" href="#services">ลงจอดที่เขตบริการ</a></p></div></section>
+<section id="services" data-s="services"><div class="card"><h2 style="font-size:20px;margin-bottom:14px">เลือกเขตที่จะลงจอด</h2><div class="tabs" role="tablist" aria-label="เขตบริการ"></div><div id="info" role="tabpanel" aria-live="polite"></div></div></section>
+<section id="account" data-s="account"><div class="card" style="width:min(100%,480px)"><h2>บัญชีเดียว<br>เชื่อมทุกเขต</h2><p>งานจากทุกบริการวิ่งกลับมาที่หน้าเดียว ที่อยู่และวิธีจ่ายเงินกรอกครั้งเดียวพอ</p>
+<ul>
+<li><span><b>ล้างแอร์ 2 เครื่อง</b><small>Prime Home, เสาร์ 26 ธ.ค. 10:00</small></span><em style="color:#ffb199">นัดแล้ว</em></li>
+<li><span><b>เสื้อทีม 40 ตัว</b><small>Prime Print, รับจันทร์ 28 ธ.ค.</small></span><em style="color:#ffd25e">กำลังพิมพ์</em></li>
+<li><span><b>ส่งกล่อง 3 ใบ</b><small>Prime Move, ผู้รับเซ็นรับแล้ว</small></span><em style="color:#8fd6a8">เสร็จแล้ว</em></li>
+</ul><p class="note">รายการตัวอย่าง</p></div></section>
+<section id="partner" data-s="partner"><div class="card"><h2>เขตถัดไป<br>เป็นของคุณ</h2><p>นำบริการของคุณมาตั้งบนโลก All Prime ได้โมเดลและสีประจำเขต พร้อมระบบสมาชิกและการชำระเงินที่ใช้ร่วมกัน</p><p style="margin-top:22px"><a class="btn" href="#partner">ขอเปิดเขตใหม่</a></p></div></section>
+</main>
+<footer><div class="brand">All Prime</div><div><a href="#services">เขตบริการ</a><a href="#account">บัญชีของฉัน</a><a href="#partner">สำหรับพาร์ตเนอร์</a><a href="#top">กลับขึ้นวงโคจร</a></div></footer>
+<script src="three.min.js"></script>
+<script src="world.js"></script>
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>All Prime เมืองวงแหวน</title>
+<meta name="claude:search" content="Animated 3D landing page theme for All Prime, a hub website for many services. A future city built on the inside of a giant ring curves up and over the viewer; scrolling flies through one day from before dawn to midnight, and a swarm of drones builds a model for each service. Also: three.js, WebGL, sci-fi megacity, drone show, เมืองอนาคต เทคโนโลยีโลกอนาคต เว็บสามมิติ.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:dark;--ink:#fff;--inv:#06262e}
+:root.day{color-scheme:light;--ink:#06262e;--inv:#fff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#0b3540;color:var(--ink);font:18px/1.6 Anuphan,'Noto Sans Thai',sans-serif;overflow-x:clip;transition:color .4s}
+h1,h2{margin:0;font-weight:700;line-height:1.16;text-wrap:balance}
+h1{font-size:clamp(44px,min(6.6vw,13vh),104px)}h2{font-size:clamp(44px,min(6.4vw,13vh),100px)}
+p{margin:14px 0 0;max-width:23em;font-size:20px;text-wrap:pretty}a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
+#gl{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
+header{position:fixed;inset:0 0 auto;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px max(4vw,16px);pointer-events:none}header>*{pointer-events:auto}
+.brand{display:flex;align-items:center;gap:11px;font-size:24px;font-weight:700;white-space:nowrap}
+.btn{display:inline-flex;align-items:center;min-height:50px;padding:10px 26px;background:var(--ink);color:var(--inv);font-weight:600;border-radius:12px;transition:background .4s,color .4s,transform .2s}.btn:hover{transform:translateY(-2px)}
+main{position:relative;z-index:3;pointer-events:none}section{min-height:100vh;padding:120px max(4vw,16px)}main a{pointer-events:auto}
+.gl section{height:200vh;padding:0}.gl section:last-child{height:100vh}
+.gl section>div{position:fixed;left:max(4vw,16px);top:0;bottom:70px;width:min(42vw,600px);display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+ul{list-style:none;margin:20px 0 28px;padding:0;font-size:19px;font-weight:600}
+.s li{padding:5px 0}.s li::before{content:"";display:inline-block;width:11px;height:11px;margin-right:13px;border-radius:3px;background:var(--c);box-shadow:0 0 0 1.500px var(--ink)}
+.j{margin:20px 0 10px;width:min(100%,460px)}.j li{padding:9px 0;border-bottom:1px solid;border-color:color-mix(in srgb,var(--ink) 35%,transparent);display:flex;justify-content:space-between;gap:14px;align-items:baseline}.j b{display:block}.j small{display:block;font-size:16px;font-weight:400}.j em{font-style:normal;font-size:16px;white-space:nowrap}
+#nav{position:fixed;z-index:4;left:max(4vw,16px);right:max(4vw,16px);bottom:18px;height:58px}
+#bar{position:absolute;left:0;right:0;top:12px;height:8px;border-radius:4px;box-shadow:0 0 0 1px rgba(255,255,255,.55);background:linear-gradient(90deg,#1d6c7c,#ffc49a 10%,#bfe9f5 20%,#8fdcf5 30%,#c3f0e2 40%,#ffe0a0 50%,#ff7d50 60%,#1f5f93 70%,#123a62 80%,#0a2536 90%,#1d6c7c)}
+#nav a{position:absolute;top:0;transform:translateX(-50%);padding:28px 10px 4px;min-height:48px;font-size:16px;font-weight:500;line-height:1.5;text-shadow:0 0 5px var(--inv),0 0 12px var(--inv)}#nav a[aria-current]{font-weight:700}#nav a:hover{text-decoration:underline;text-underline-offset:5px}
+#now{position:absolute;top:-21px;transform:translateX(-50%);display:block;background:var(--ink);color:var(--inv);font-weight:700;font-size:16px;line-height:1;padding:7px 9px;border-radius:8px;font-variant-numeric:tabular-nums;pointer-events:none}#now::after{content:"";position:absolute;left:50%;top:100%;width:3px;height:14px;margin-left:-1.500px;background:inherit}
+footer{position:relative;z-index:6;background:#06262e;color:#fff;padding:44px max(4vw,16px);display:flex;flex-wrap:wrap;gap:18px 48px;justify-content:space-between}footer a{display:inline-block;padding:9px 18px 9px 0}
+@media(max-width:1000px){#nav a{display:none}#nav{height:24px}.gl section>div{bottom:40px}}
+@media(max-width:760px),(max-aspect-ratio:95/100){#nav{left:20px;right:20px;bottom:10px}.gl section>div{left:20px;right:20px;width:auto;bottom:72px;justify-content:flex-end}h1{font-size:clamp(40px,12vw,72px)}h2{font-size:clamp(40px,12vw,76px)}p{font-size:18px;margin-top:10px}ul{margin:12px 0 18px;font-size:18px}.s{display:flex;flex-wrap:wrap;gap:0 20px}.brand{font-size:21px}.j li{padding:6px 0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="gl" role="img" aria-label="เมืองอนาคตที่โค้งขึ้นไปเป็นวงแหวนรอบแกนแสง มีฝูงโดรนแปรขบวนเป็นรูปของแต่ละบริการ"></canvas>
+<header><a class="brand" href="#top"><svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true"><circle cx="18" cy="18" r="15.500" stroke="currentColor" stroke-width="3"/><path d="M8 25V17h4v10M16 29V14h4v15M24 27V19h4v6" stroke="currentColor" stroke-width="3"/><circle cx="18" cy="8.500" r="2.800" fill="#ff7d50"/></svg>All Prime</a><a class="btn" href="#account">เข้าสู่ระบบ</a></header>
+<main id="top"></main>
+<nav id="nav" aria-label="บริการตามเวลาในหนึ่งวัน"></nav>
+<footer><div class="brand">All Prime</div><div><a href="#s-home">บริการทั้งแปด</a><a href="#partner">สำหรับพาร์ตเนอร์</a><a href="#account">บัญชีของฉัน</a><a href="#top">กลับด้านบน</a></div></footer>
+<script>
+window.S=[['home','Prime Home','#ff8a4c','เจ็ดโมงเช้า ช่างมาถึงหน้าบ้านตรงเวลานัด',['ล้างแอร์','ทำความสะอาดบ้าน','ซ่อมไฟฟ้าและประปา']],
+['move','Prime Move','#3f86ff','เก้าโมง รถมารับของแล้ว ดูได้ตลอดว่าถึงไหน',['ส่งพัสดุ','ย้ายบ้าน ย้ายห้อง','เช่ารถพร้อมคนขับ']],
+['food','Prime Food','#ffc21f','เที่ยงตรง ข้าวของทั้งทีมมาถึงพร้อมกัน',['สั่งอาหาร','จัดเลี้ยงประชุม','ปิ่นโตรายสัปดาห์']],
+['care','Prime Care','#ff5f8a','บ่ายสอง ผู้ดูแลพาคุณยายไปตรวจสุขภาพ',['นัดตรวจสุขภาพ','ผู้ดูแลผู้สูงอายุ','ปรึกษาพยาบาลออนไลน์']],
+['print','Prime Print','#12c4a8','สี่โมงเย็น เสื้อทีมชุดใหม่พิมพ์เสร็จพร้อมส่ง',['เสื้อทีมและยูนิฟอร์ม','สติกเกอร์และป้าย','นามบัตร']],
+['travel','Prime Travel','#35bdf5','หกโมงเย็น ตั๋วกับที่พักพร้อม ออกเดินทางได้เลย',['จองที่พัก','ตั๋วเครื่องบิน','ทริปวันหยุด']],
+['learn','Prime Learn','#8fd63f','สองทุ่ม เรียนกับติวเตอร์หลังมื้อเย็น',['เรียนภาษา','ติวก่อนสอบ','คอร์สทักษะทำงาน']],
+['studio','Prime Studio','#ff5a48','สี่ทุ่ม ภาพสินค้าชุดใหม่ส่งเข้าบัญชีคุณ',['ถ่ายรูปสินค้า','ออกแบบโลโก้','วิดีโอสั้น']]];
+document.querySelector('main').innerHTML=`<section><div><h1>เมืองเดียว<br>พร้อมทั้งวัน</h1><p>All Prime รวมแปดบริการไว้ในเมืองวงแหวน เลื่อนลงเพื่อบินผ่านหนึ่งวันของเมือง ตั้งแต่ก่อนฟ้าสางถึงเที่ยงคืน</p><p style="margin-top:28px"><a class="btn" href="#s-home">เริ่มวันใหม่</a></p></div></section>`+
+S.map(([k,n,c,d,l])=>`<section id="s-${k}" style="--c:${c}"><div><h2>${n}</h2><p>${d}</p><ul class="s">${l.map(x=>`<li>${x}</li>`).join('')}</ul><a class="btn" href="#account">ใช้บริการ ${n.slice(6)}</a></div></section>`).join('')+
+`<section id="partner"><div><h2 style="font-size:clamp(36px,min(4.6vw,10vh),74px)">เที่ยงคืน<br>ย่านใหม่กำลังสร้าง</h2><p style="margin-bottom:26px">ย่านที่เก้ายังว่าง นำบริการของคุณมาเปิดได้ ใช้ระบบสมาชิก การค้นหา และการชำระเงินร่วมกับทั้งเมือง</p><a class="btn" href="#partner">ขอเปิดย่านนี้</a></div></section>
+<section id="account"><div><h2 style="font-size:clamp(38px,min(5.2vw,11vh),82px)">บัญชีเดียว<br>ใช้ได้ทั้งเมือง</h2><p>งานจากทุกบริการกลับมารวมที่นี่ ที่อยู่และวิธีจ่ายเงินกรอกครั้งเดียว</p><ul class="j"><li><span><b>ล้างแอร์ 2 เครื่อง</b><small>Prime Home, เสาร์ 26 ธ.ค. 10:00</small></span><em>นัดแล้ว</em></li><li><span><b>เสื้อทีม 40 ตัว</b><small>Prime Print, รับจันทร์ 28 ธ.ค.</small></span><em>กำลังพิมพ์</em></li><li><span><b>ส่งกล่อง 3 ใบ</b><small>Prime Move, ผู้รับเซ็นรับแล้ว</small></span><em>เสร็จแล้ว</em></li></ul><small style="font-size:16px">รายการตัวอย่าง</small></div></section>`;
+document.querySelector('#nav').innerHTML='<div id="bar"></div>'+S.map(([k,n],i)=>`<a href="#s-${k}" style="left:${(i+1)*10}%">${n.slice(6)}</a>`).join('')+'<span id="now" aria-hidden="true">05:30</span>';
+</script>
+<script src="three.min.js"></script>
+<script src="icons.js"></script><script src="fx.js"></script><script src="orbit.js"></script>
+</body>
+</html>
